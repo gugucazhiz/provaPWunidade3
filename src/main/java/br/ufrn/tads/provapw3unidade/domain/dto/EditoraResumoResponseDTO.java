@@ -4,6 +4,7 @@ import java.util.UUID;
 
 public record EditoraResumoResponseDTO(
         UUID id,
-        String texto
+        String texto,
+        String cnpj
 ) {
 }

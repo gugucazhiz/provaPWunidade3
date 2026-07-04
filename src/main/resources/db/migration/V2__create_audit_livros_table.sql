@@ -6,30 +6,30 @@ CREATE TABLE revinfo (
 
 
 CREATE TABLE livro_aud (
-                           id              BIGINT NOT NULL,
+                           id              UUID NOT NULL,
                            rev             INTEGER NOT NULL,
                            revtype         SMALLINT,
                            titulo          VARCHAR(255),
                            isbn            VARCHAR(255),
                            anopublicacao   INTEGER,
-                           editora_id      BIGINT,
+                           editora_id      UUID,
                            PRIMARY KEY (id, rev),
                            CONSTRAINT fk_livro_aud_rev FOREIGN KEY (rev) REFERENCES revinfo (rev)
 );
 
 
 CREATE TABLE resumolivro_aud (
-                                 id       BIGINT NOT NULL,
+                                 id       UUID NOT NULL,
                                  rev      INTEGER NOT NULL,
                                  revtype  SMALLINT,
                                  texto    VARCHAR(255),
-                                 livro_id BIGINT,
+                                 livro_id UUID,
                                  PRIMARY KEY (id, rev),
                                  CONSTRAINT fk_resumolivro_aud_rev FOREIGN KEY (rev) REFERENCES revinfo (rev)
 );
 
 CREATE TABLE editora_aud (
-                             id      BIGINT NOT NULL,
+                             id      UUID NOT NULL,
                              rev     INTEGER NOT NULL,
                              revtype SMALLINT,
                              nome    VARCHAR(255),
@@ -40,7 +40,7 @@ CREATE TABLE editora_aud (
 
 
 CREATE TABLE autores_aud (
-                             id            BIGINT NOT NULL,
+                             id            UUID NOT NULL,
                              rev           INTEGER NOT NULL,
                              revtype       SMALLINT,
                              nome          VARCHAR(255),
@@ -51,8 +51,8 @@ CREATE TABLE autores_aud (
 
 -- many to many
 CREATE TABLE autor_livro_aud (
-                                 livro_id BIGINT NOT NULL,
-                                 autor_id BIGINT NOT NULL,
+                                 livro_id UUID NOT NULL,
+                                 autor_id UUID NOT NULL,
                                  rev      INTEGER NOT NULL,
                                  revtype  SMALLINT,
                                  PRIMARY KEY (livro_id, autor_id, rev),
