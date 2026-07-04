@@ -19,7 +19,7 @@ import java.util.Set;
 @Table(name="livro",
         indexes = {
                 @Index(name ="idx_livro_titulo", columnList = "titulo"),
-                @Index(name = "idx_livro_isbn", columnList = "Isbn")
+                @Index(name = "idx_livro_isbn", columnList = "isbn")
         })
 //A tabela (livro) guarda os dados de verdade, na ordem em que foram inseridos (mais ou menos).
 //O índice guarda apenas o valor da coluna indexada (ex: isbn) + um "ponteiro"
@@ -32,7 +32,7 @@ public class Livro extends AbstractEntity {
     @Column(name ="isbn")
     private String isbn;
 
-    @Column(name="anoPublicacao")
+    @Column(name="ano_publicacao")
     private Integer anoPublicacao;
 
     @OneToOne(mappedBy = "livro")//sendo mapeado pelo atributo livro na entidade filha

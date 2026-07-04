@@ -18,7 +18,7 @@ import org.hibernate.envers.Audited;
 @Getter
 @Setter
 @Entity
-@Table(name="resumoLivro")
+@Table(name="resumo_livro")
 public class ResumoLivro extends AbstractEntity {
     private String texto;
 
