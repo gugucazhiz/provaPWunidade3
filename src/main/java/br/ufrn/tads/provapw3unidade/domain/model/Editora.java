@@ -18,10 +18,15 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
-@Table(name="editora")
+@Table(name="editora",
+        indexes ={
+        @Index(name="idx_editora_nome",columnList = "nome")
+})
 public class Editora extends AbstractEntity {
+    @Column(name="nome")
     private String nome;
 
+    @Column(name="cnpj")
     private String cnpj;
 
     @Setter(AccessLevel.NONE)
