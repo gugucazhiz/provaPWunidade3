@@ -10,6 +10,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.envers.Audited;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Audited
@@ -52,5 +53,15 @@ public class Livro extends AbstractEntity {
             joinColumns = @JoinColumn(name="livro_id"),
             inverseJoinColumns = @JoinColumn(name="autor_id")
     )
-    private Set<Autor> autores;
+    private Set<Autor> autores = new HashSet<>();
+
+    public void addAutor(Autor autor) {
+        this.autores.add(autor);
+        autor.getLivros().add(this);
+    }
+
+    public void removeAutor(Autor autor) {
+        this.autores.remove(autor);
+        autor.getLivros().remove(this);
+    }
 }

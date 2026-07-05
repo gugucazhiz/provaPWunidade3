@@ -45,6 +45,13 @@ public class LivroController {
         return ResponseEntity.created(location).body(livroAssembler.toModel(criado));
     }
 
+    @PostMapping("/{livroId}/autores/{autorId}")
+    public EntityModel<LivroResponseDTO> associarAutor(
+            @PathVariable UUID livroId,
+            @PathVariable UUID autorId) {
+        return livroAssembler.toModel(livroService.associarAutor(livroId, autorId));
+    }
+
     @GetMapping("/{id}")
     public EntityModel<LivroResponseDTO> buscarPorId(@PathVariable UUID id) {
         return livroAssembler.toModel(livroService.buscarPorId(id));
