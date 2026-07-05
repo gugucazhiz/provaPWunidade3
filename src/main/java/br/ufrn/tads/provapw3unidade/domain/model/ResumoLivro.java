@@ -9,16 +9,20 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.envers.Audited;
 
 
 @Audited
-@EqualsAndHashCode
+@EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @Getter
 @Setter
 @Entity
 @Table(name="resumo_livro")
+@SQLDelete(sql = "UPDATE resumo_livro SET deleted_at = CURRENT_TIMESTAMP where id=?")
+@SQLRestriction("deleted_at is null")
 public class ResumoLivro extends AbstractEntity {
     private String texto;
 

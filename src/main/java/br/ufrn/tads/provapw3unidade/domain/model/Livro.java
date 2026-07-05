@@ -6,12 +6,14 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.envers.Audited;
 
 import java.util.Set;
 
 @Audited
-@EqualsAndHashCode
+@EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @Getter
 @Setter
@@ -24,7 +26,9 @@ import java.util.Set;
 //A tabela (livro) guarda os dados de verdade, na ordem em que foram inseridos (mais ou menos).
 //O índice guarda apenas o valor da coluna indexada (ex: isbn) + um "ponteiro"
 //dizendo exatamente onde aquela linha está fisicamente guardada na tabela
-
+//transforma o deleted em um update
+@SQLDelete(sql = "UPDATE livro SET deleted_at = CURRENT_TIMESTAMP where id=?")
+@SQLRestriction("deleted_at is null")
 public class Livro extends AbstractEntity {
     @Column(name="titulo")
     private String titulo;
