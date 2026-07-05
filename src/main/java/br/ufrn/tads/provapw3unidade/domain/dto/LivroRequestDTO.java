@@ -7,6 +7,9 @@ import java.util.Set;
 import java.util.UUID;
 
 public record LivroRequestDTO(
+
+        UUID id,
+
         @NotBlank(message ="O titulo é obrigatorio")
         @Size(max = 100,message = "Tamanho Maximo do titulo Excedido")
         String titulo,
@@ -23,16 +26,24 @@ public record LivroRequestDTO(
         @NotNull(message = "Id da editora é obrigatório")
         UUID editoraId,
 
+        UUID resumoId,
+
         Set<UUID> autoresIds
 ){  public LivroRequestDTO{
     String regex = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$";
+
+    boolean idMatch = id.toString().matches(regex);
+    if (!idMatch) {
+        throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+    }
+
     boolean editoraIdMatch = editoraId.toString().matches(regex);
     if (!editoraIdMatch) {
         throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
     }
 
     boolean uuidValidos = autoresIds.stream()
-            .allMatch(id -> id.toString().matches(regex));
+            .allMatch(idstream -> idstream.toString().matches(regex));
     if (!uuidValidos) {
         throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
     }
