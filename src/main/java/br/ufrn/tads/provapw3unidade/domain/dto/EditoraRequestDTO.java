@@ -1,11 +1,15 @@
 package br.ufrn.tads.provapw3unidade.domain.dto;
 
-import jakarta.validation.constraints.Max;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.UUID;
+
 
 public record EditoraRequestDTO(
+        UUID id,
+
         @NotBlank(message ="O nome é obrigatorio")
         @Size(max = 50,message = "Tamanho Maximo do nome Excedido")
         String nome,
