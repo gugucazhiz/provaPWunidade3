@@ -40,6 +40,23 @@ public class LivroService {
         this.editoraRepository = editoraRepository;
     }
 
+    public LivroResponseDTO associarAutor(UUID livroId, UUID autorId) {
+        Livro livro = livroRepository.findById(livroId)
+                .orElseThrow(() -> new EntityNotFoundException("Livro não encontrado: " + livroId));
+
+        Autor autor = autorRepository.findById(autorId)
+                .orElseThrow(() -> new EntityNotFoundException("Autor não encontrado: " + autorId));
+
+        if (livro.getAutores().contains(autor)) {
+            throw new IllegalStateException("Autor já vinculado a este livro");
+        }
+
+        livro.addAutor(autor);
+        livroRepository.save(livro);
+
+        return livroMapper.toResponseDTO(livro);
+    }
+
     public LivroResponseDTO criar(LivroRequestDTO dto) {
         Livro livro = livroMapper.toEntity(dto);
         livroRepository.save(livro);
