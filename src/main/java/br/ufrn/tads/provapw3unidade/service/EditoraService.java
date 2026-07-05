@@ -2,6 +2,7 @@ package br.ufrn.tads.provapw3unidade.service;
 
 import br.ufrn.tads.provapw3unidade.domain.dto.EditoraRequestDTO;
 import br.ufrn.tads.provapw3unidade.domain.dto.EditoraResumoResponseDTO;
+import br.ufrn.tads.provapw3unidade.domain.model.Editora;
 import br.ufrn.tads.provapw3unidade.repository.EditoraRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +15,9 @@ public class EditoraService {
     }
 
     public EditoraResumoResponseDTO criar(EditoraRequestDTO dto){
-
+        Editora editora = new Editora(dto.nome(),
+                                    dto.cnpj());
+        editoraRepository.save(editora);
         return EditoraResumoResponseDTO a;
     }
 }

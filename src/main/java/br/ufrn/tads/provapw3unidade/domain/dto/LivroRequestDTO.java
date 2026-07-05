@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 
 
 import java.util.Set;
+import java.util.UUID;
 
 public record LivroRequestDTO(
         @NotBlank(message ="O titulo é obrigatorio")
@@ -20,10 +21,22 @@ public record LivroRequestDTO(
         Integer anoPublicacao,
 
         @NotNull(message = "Id da editora é obrigatório")
-        Long editoraId,
+        UUID editoraId,
 
-        Set<Long> autoresIds
+        Set<UUID> autoresIds
 ){  public LivroRequestDTO{
+    String regex = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$";
+    boolean editoraIdMatch = editoraId.toString().matches(regex);
+    if (!editoraIdMatch) {
+        throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+    }
+
+    boolean uuidValidos = autoresIds.stream()
+            .allMatch(id -> id.toString().matches(regex));
+    if (!uuidValidos) {
+        throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+    }
+
     if(!isbn.matches("^(?:\\\\d[- ]*){9}[\\\\dxX]$")){
         throw new IllegalArgumentException("ISBN INVALIDO \n Valid one: 0-306-40615-2");
             //Exemplosssss:
