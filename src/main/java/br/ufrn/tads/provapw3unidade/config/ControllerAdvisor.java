@@ -2,7 +2,9 @@ package br.ufrn.tads.provapw3unidade.config;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -25,11 +27,14 @@ public class ControllerAdvisor extends ResponseEntityExceptionHandler {
                 .body(buildErrorResponse(ex,"Violação de restrição"));
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Object> handleValidation(
-            MethodArgumentNotValidException ex) {
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
 
-        Map<String, Object> body = buildErrorResponse(ex,"Erro de Validação");
+        Map<String, Object> body = buildErrorResponse(ex, "Erro de Validação");
 
         List<String> errors = ex.getBindingResult()
                 .getFieldErrors()
