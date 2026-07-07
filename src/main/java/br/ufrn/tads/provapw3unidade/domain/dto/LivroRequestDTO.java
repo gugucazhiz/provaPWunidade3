@@ -31,16 +31,20 @@ public record LivroRequestDTO(
         Set<UUID> autoresIds
 ){  public LivroRequestDTO{
     String regex = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$";
-
-    boolean idMatch = id.toString().matches(regex);
-    if (!idMatch) {
-        throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+    if(id!=null){
+        boolean idMatch = id.toString().matches(regex);
+        if (!idMatch) {
+            throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+        }
     }
 
-    boolean editoraIdMatch = editoraId.toString().matches(regex);
-    if (!editoraIdMatch) {
-        throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+    if(editoraId!=null){
+        boolean editoraIdMatch = editoraId.toString().matches(regex);
+        if (!editoraIdMatch) {
+            throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
+        }
     }
+
 
     boolean uuidValidos = autoresIds.stream()
             .allMatch(idstream -> idstream.toString().matches(regex));
@@ -48,7 +52,7 @@ public record LivroRequestDTO(
         throw new IllegalArgumentException("UUID invalido \n Valid one: 123e4567-e89b-12d3-a456-426614174000");
     }
 
-    if(!isbn.matches("^(?:\\\\d[- ]*){9}[\\\\dxX]$")){
+    if(!isbn.matches("^(?:\\d[- ]*){9}[\\dxX]$")){
         throw new IllegalArgumentException("ISBN INVALIDO \n Valid one: 0-306-40615-2");
             //Exemplosssss:
 //        0-306-40615-2 (Valid ISBN-10)
