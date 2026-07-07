@@ -40,13 +40,16 @@ public class Livro extends AbstractEntity {
     @Column(name="ano_publicacao")
     private Integer anoPublicacao;
 
+    @EqualsAndHashCode.Exclude
     @OneToOne(mappedBy = "livro")//sendo mapeado pelo atributo livro na entidade filha
     private ResumoLivro resumoLivro;
 
+    @EqualsAndHashCode.Exclude
     @ManyToOne
     @JoinColumn(name="editora_id")
     private Editora editora;
 
+    @EqualsAndHashCode.Exclude
     @ManyToMany
     @JoinTable(
             name= "autor_livro",

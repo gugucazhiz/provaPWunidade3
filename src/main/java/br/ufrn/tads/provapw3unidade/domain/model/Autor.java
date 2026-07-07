@@ -28,6 +28,7 @@ public class Autor extends AbstractEntity{
 
     private String nacionalidade;
 
+    @EqualsAndHashCode.Exclude
     @ManyToMany(mappedBy = "autores")
     private Set<Livro> livros = new HashSet<>();
     //descobri fazendo o trabalho da classe Set e de como ela e muito mais eficiente,
