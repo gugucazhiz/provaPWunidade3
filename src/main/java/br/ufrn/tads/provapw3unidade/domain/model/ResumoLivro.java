@@ -26,6 +26,7 @@ import org.hibernate.envers.Audited;
 public class ResumoLivro extends AbstractEntity {
     private String texto;
 
+    @EqualsAndHashCode.Exclude
     @OneToOne
     @JoinColumn(name="livro_id") //relacionamento da fk sempre na tabela mais fraca
     private Livro livro;

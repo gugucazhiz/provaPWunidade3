@@ -41,6 +41,7 @@ public class Editora extends AbstractEntity {
     @Column(name="cnpj")
     private String cnpj;
 
+    @EqualsAndHashCode.Exclude
     @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "editora",fetch = FetchType.LAZY, orphanRemoval = true,
     cascade = CascadeType.ALL)
